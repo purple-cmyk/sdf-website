@@ -10,7 +10,7 @@ import {
   Plus,
   Twitter,
 } from "lucide-react";
-import sdfLogo from "@/assets/sdf-logo.png";
+import sdfLogo from "@/assets/sdf-logo.webp";
 import { MagneticLink, Reveal, Section, SectionHeading } from "./primitives";
 import { sponsors } from "./data";
 
@@ -158,6 +158,10 @@ export function Footer() {
           <img
             src={sdfLogo}
             alt="SDF logo"
+            width={110}
+            height={110}
+            loading="lazy"
+            decoding="async"
             className="h-9 w-9 rounded-full object-cover ring-1 ring-border/70"
           />
           <span className="font-display text-base font-medium tracking-tight">

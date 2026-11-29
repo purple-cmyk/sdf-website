@@ -216,7 +216,7 @@
 
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Mail } from "lucide-react";
-import iDefenceImage from "@/assets/more/iDefence.png";
+import iDefenceImage from "@/assets/iDefence.webp";
 
 const signupFormUrl =
   "https://docs.google.com/forms/d/e/1FAIpQLSf3MpkGm82EpVyrk54oAECx9tFwtE7qN5hYJkHNsbl4jb8OEg/viewform";
@@ -496,6 +496,8 @@ export function MembershipPage() {
             <img
               src={iDefenceImage}
               alt="iDefence 4N6 digital forensics publication cover"
+              width={769}
+              height={1088}
               className="max-h-[34rem] w-auto max-w-full object-contain"
               loading="lazy"
               decoding="async"

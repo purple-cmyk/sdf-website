@@ -3,7 +3,7 @@
 // // import { Menu, X } from "lucide-react";
 // // import { MagneticLink } from "./primitives";
 // // import { cn } from "@/lib/utils";
-import sdfLogo from "@/assets/sdf-logo.png";
+import sdfLogo from "@/assets/sdf-logo.webp";
 
 // // const links = [
 // //   { href: "#about", label: "Society" },
@@ -299,6 +299,9 @@ export function Nav() {
           <img
             src={sdfLogo}
             alt="SDF logo"
+            width={110}
+            height={110}
+            decoding="async"
             className="h-[2.875rem] w-[2.875rem] rounded-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[3.45rem] sm:w-[3.45rem]"
           />
 

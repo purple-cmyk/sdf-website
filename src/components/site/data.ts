@@ -3,12 +3,47 @@ import pankajSharmaImage from "@/assets/more/pankaj-sir.webp";
 import santoshKhadsareImage from "@/assets/more/Santosh-Khadsare (1).webp";
 import sdfLogo from "@/assets/sdf-logo.png";
 
-const moreImages = Object.values(
-  import.meta.glob("@/assets/more/*.webp", {
+const imageSizes: Record<string, { width: number; height: number }> = {
+  "_DSC0525.webp": { width: 2200, height: 1468 },
+  "_DSC0528.webp": { width: 2135, height: 3200 },
+  "_DSC0534.webp": { width: 2135, height: 3200 },
+  "_DSC0691.webp": { width: 2200, height: 1468 },
+  "_DSC0792.webp": { width: 2135, height: 3200 },
+  "_DSC0843.webp": { width: 2200, height: 1468 },
+  "_DSC0982.webp": { width: 2200, height: 1468 },
+  "Santosh-Khadsare (1).webp": { width: 303, height: 386 },
+  "pankaj-sir.webp": { width: 596, height: 814 },
+  "SAH00050.webp": { width: 2200, height: 1467 },
+  "SAH00062.webp": { width: 2200, height: 1467 },
+  "SAH00066.webp": { width: 2200, height: 1467 },
+  "SAH00091.webp": { width: 2200, height: 1467 },
+  "SAH00094.webp": { width: 2200, height: 1467 },
+  "SAH00116.webp": { width: 2200, height: 1467 },
+  "SAH00212.webp": { width: 2200, height: 1467 },
+  "SAH09737.webp": { width: 2200, height: 1467 },
+  "SAH09856.webp": { width: 2200, height: 1467 },
+  "SAH09931.webp": { width: 2200, height: 1467 },
+  "SAH09979.webp": { width: 2200, height: 1467 },
+  "SAH09995.webp": { width: 2200, height: 1467 },
+};
+
+const moreImages = Object.entries(
+  import.meta.glob<string>("@/assets/more/*.webp", {
     eager: true,
     import: "default",
   }),
-).sort() as string[];
+)
+  .map(([path, src]) => {
+    const fileName = path.split("/").pop()!;
+    const size = imageSizes[fileName];
+
+    if (!size) {
+      throw new Error(`Missing intrinsic dimensions for ${fileName}`);
+    }
+
+    return { src, ...size };
+  })
+  .sort((a, b) => (a.src > b.src ? 1 : a.src < b.src ? -1 : 0));
 
 const galleryMeta = [
   { title: "Opening Keynote", location: "Grand Hall" },
@@ -26,16 +61,16 @@ const galleryMeta = [
 ];
 
 export const images = {
-  confStage: moreImages[0] ?? sdfLogo,
-  ctf: moreImages[1] ?? sdfLogo,
-  workshopImg: moreImages[2] ?? sdfLogo,
-  keynote: moreImages[3] ?? sdfLogo,
-  networking: moreImages[4] ?? sdfLogo,
-  soc: moreImages[5] ?? sdfLogo,
+  confStage: moreImages[0]?.src ?? sdfLogo,
+  ctf: moreImages[1]?.src ?? sdfLogo,
+  workshopImg: moreImages[2]?.src ?? sdfLogo,
+  keynote: moreImages[3]?.src ?? sdfLogo,
+  networking: moreImages[4]?.src ?? sdfLogo,
+  soc: moreImages[5]?.src ?? sdfLogo,
 };
 
 export const gallery = moreImages.slice(0, 12).map((src, index) => ({
-  src,
+  ...src,
   title: galleryMeta[index]?.title ?? `Session ${index + 1}`,
   location: galleryMeta[index]?.location ?? "Conference Hall",
   year: "2025",

@@ -213,12 +213,12 @@
 //   );
 // }
 
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Lock, Terminal } from "lucide-react";
-import Spline from "@splinetool/react-spline";
 import { MagneticLink, SplitWords } from "./primitives";
 
+const Spline = lazy(() => import("@splinetool/react-spline"));
 const splineScene = "https://prod.spline.design/lDiSr2UkDz7GShFR/scene.splinecode";
 
 function Ticker() {
@@ -299,7 +299,9 @@ export function Hero() {
               origin-center
             "
           >
-            <Spline scene={splineScene} className="h-full w-full" />
+            <Suspense fallback={null}>
+              <Spline scene={splineScene} className="h-full w-full" />
+            </Suspense>
           </div>
         </div>
       ) : null}
