@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode } from "swiper/modules";
+import { Autoplay, FreeMode } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import { gallery } from "./data";
@@ -36,33 +36,50 @@ export function CinematicGallery({
         </div>
       ) : null}
 
-      <Swiper
-        modules={[FreeMode]}
-        slidesPerView={singleSlide ? 1 : "auto"}
-        spaceBetween={20}
-        grabCursor
-        freeMode={singleSlide ? false : { enabled: true, momentum: true, momentumRatio: 0.35 }}
-        allowTouchMove
-        className={singleSlide ? "!px-0" : "!px-[3vw]"}
-      >
-        {cinematicGallery.map((item, i) => (
-          <SwiperSlide
-            key={`${item.title}-${i}`}
-            className={singleSlide ? "!w-full" : "!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]"}
-          >
-            <figure className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-background shadow-none">
-              <DeferredImage
-                src={item.src}
-                alt={`${item.title} — ${item.location}, ${item.year}`}
-                width={item.width}
-                height={item.height}
-                className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-luxe)] group-hover:scale-105"
-                draggable={false}
-              />
-            </figure>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <div className={singleSlide ? "mx-auto w-[min(90vw,64rem)]" : undefined}>
+        <Swiper
+          modules={[Autoplay, FreeMode]}
+          slidesPerView={singleSlide ? 1 : "auto"}
+          spaceBetween={20}
+          speed={singleSlide ? 700 : 300}
+          loop={singleSlide}
+          autoplay={
+            singleSlide
+              ? {
+                  delay: 4000,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }
+              : false
+          }
+          grabCursor
+          freeMode={singleSlide ? false : { enabled: true, momentum: true, momentumRatio: 0.35 }}
+          allowTouchMove
+          className={singleSlide ? "!px-0" : "!px-[3vw]"}
+        >
+          {cinematicGallery.map((item, i) => (
+            <SwiperSlide
+              key={`${item.title}-${i}`}
+              className={singleSlide ? "!w-full" : "!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]"}
+            >
+              <figure
+                className={`group relative overflow-hidden rounded-sm border border-border bg-background shadow-none ${
+                  singleSlide ? "aspect-video" : "aspect-[4/3]"
+                }`}
+              >
+                <DeferredImage
+                  src={item.src}
+                  alt={`${item.title} — ${item.location}, ${item.year}`}
+                  width={item.width}
+                  height={item.height}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-luxe)] group-hover:scale-105"
+                  draggable={false}
+                />
+              </figure>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </section>
   );
 }
