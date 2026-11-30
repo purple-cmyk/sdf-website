@@ -1,8 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, FreeMode } from "swiper/modules";
-import type { Swiper as SwiperInstance } from "swiper";
+import { FreeMode } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import { gallery } from "./data";
@@ -11,19 +8,8 @@ import { DeferredImage } from "./primitives";
 const cinematicGallery = gallery.slice(0, 6);
 
 export function CinematicGallery() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef);
-  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
-
-  useEffect(() => {
-    if (!swiper || swiper.destroyed) return;
-    if (isInView) swiper.autoplay.start();
-    else swiper.autoplay.stop();
-  }, [isInView, swiper]);
-
   return (
     <section
-      ref={sectionRef}
       id="past-conferences"
       aria-label="Last year's conference"
       className="relative py-20 md:py-28"
@@ -41,35 +27,23 @@ export function CinematicGallery() {
       </div>
 
       <Swiper
-        modules={[Autoplay, FreeMode]}
+        modules={[FreeMode]}
         slidesPerView="auto"
         spaceBetween={20}
-        loop
         grabCursor
         freeMode={{ enabled: true, momentum: true, momentumRatio: 0.35 }}
-        speed={900}
-        autoplay={{
-          enabled: false,
-          delay: 2600,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
         allowTouchMove
         className="!px-[3vw]"
-        onSwiper={setSwiper}
       >
         {cinematicGallery.map((item, i) => (
-          <SwiperSlide
-            key={`${item.title}-${i}`}
-            className="!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]"
-          >
+          <SwiperSlide key={`${item.title}-${i}`} className="!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]">
             <figure className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-background shadow-none">
               <DeferredImage
                 src={item.src}
                 alt={`${item.title} — ${item.location}, ${item.year}`}
-                width={1400}
-                height={1000}
-                className="h-full w-full scale-[1.04] object-cover brightness-[0.78] saturate-[1.05] drop-shadow-none transition-[transform,filter] duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-110 group-hover:brightness-100"
+                width={item.width}
+                height={item.height}
+                className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-luxe)] group-hover:scale-105"
                 draggable={false}
               />
             </figure>

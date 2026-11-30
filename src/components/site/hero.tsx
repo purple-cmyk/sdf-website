@@ -213,9 +213,11 @@
 //   );
 // }
 
-import { lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Lock, Terminal } from "lucide-react";
+import type { Application } from "@splinetool/runtime";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { MagneticLink, SplitWords } from "./primitives";
 
 const Spline = lazy(() => import("@splinetool/react-spline"));
@@ -267,6 +269,23 @@ function Ticker() {
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
+  const isMobile = useIsMobile();
+  const isInView = useInView(ref);
+  const [splineReady, setSplineReady] = useState(false);
+  const [splineApp, setSplineApp] = useState<Application | null>(null);
+
+  useEffect(() => {
+    if (reduced || isMobile || !isInView || splineReady) return;
+
+    const timeout = window.setTimeout(() => setSplineReady(true), 800);
+    return () => window.clearTimeout(timeout);
+  }, [isInView, isMobile, reduced, splineReady]);
+
+  useEffect(() => {
+    if (!splineApp) return;
+    if (isInView && !isMobile && !reduced) splineApp.play();
+    else splineApp.stop();
+  }, [isInView, isMobile, reduced, splineApp]);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -284,7 +303,7 @@ export function Hero() {
       className="relative min-h-[100svh] w-full overflow-hidden bg-slate-950"
     >
       {/* Zoomed Spline background */}
-      {splineScene.startsWith("https://") ? (
+      {splineScene.startsWith("https://") && splineReady && !isMobile && !reduced ? (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -300,7 +319,12 @@ export function Hero() {
             "
           >
             <Suspense fallback={null}>
-              <Spline scene={splineScene} className="h-full w-full" />
+              <Spline
+                scene={splineScene}
+                className="h-full w-full"
+                renderOnDemand
+                onLoad={setSplineApp}
+              />
             </Suspense>
           </div>
         </div>

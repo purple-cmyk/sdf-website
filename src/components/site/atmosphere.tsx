@@ -37,13 +37,16 @@ export function SmoothScroll() {
 
 /* ---------------- Scroll progress ---------------- */
 export function ScrollProgress() {
-  const [p, setP] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let frame = 0;
 
     const update = () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      setP(h > 0 ? window.scrollY / h : 0);
+      const progress = h > 0 ? window.scrollY / h : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
       frame = 0;
     };
 
@@ -65,8 +68,9 @@ export function ScrollProgress() {
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] bg-slate-200">
       <div
+        ref={progressRef}
         className="h-full origin-left bg-slate-900"
-        style={{ transform: `scaleX(${p})` }}
+        style={{ transform: "scaleX(0)" }}
       />
     </div>
   );
