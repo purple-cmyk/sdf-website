@@ -63,8 +63,8 @@ export function CinematicGallery({
               className={singleSlide ? "!w-full" : "!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]"}
             >
               <figure
-                className={`group relative overflow-hidden rounded-sm border border-border bg-background shadow-none ${
-                  singleSlide ? "aspect-video" : "aspect-[4/3]"
+                className={`group relative overflow-hidden border border-border bg-background shadow-none ${
+                  singleSlide ? "aspect-video rounded-2xl" : "aspect-[4/3] rounded-sm"
                 }`}
               >
                 <DeferredImage

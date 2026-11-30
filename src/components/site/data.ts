@@ -194,7 +194,6 @@ export const workshops = [
   },
 ];
 
-
 export const agenda = [
   { time: "09:00", title: "Registration & Welcome", tag: "Atrium" },
   { time: "10:00", title: "Opening Keynote — The Next Decade of Defense", tag: "Main Stage" },
@@ -206,7 +205,7 @@ export const agenda = [
 export const sponsors = [
   "CDAC",
   "3RD EYE",
-  "GGQSR",
+  "GGSQR",
   "MH SERVICES",
   "SKILLSDA",
   "CYETHACK SOLUTIONS",
