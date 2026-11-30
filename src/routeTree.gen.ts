@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CommitteeRouteImport } from './routes/committee'
+import { Route as IfipConferenceRouteImport } from './routes/ifip-conference'
 import { Route as MembershipRouteImport } from './routes/membership'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const CommitteeRoute = CommitteeRouteImport.update({
   path: '/committee',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IfipConferenceRoute = IfipConferenceRouteImport.update({
+  id: '/ifip-conference',
+  path: '/ifip-conference',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
@@ -32,30 +38,34 @@ const MembershipRoute = MembershipRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/committee': typeof CommitteeRoute
+  '/ifip-conference': typeof IfipConferenceRoute
   '/membership': typeof MembershipRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/committee': typeof CommitteeRoute
+  '/ifip-conference': typeof IfipConferenceRoute
   '/membership': typeof MembershipRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/committee': typeof CommitteeRoute
+  '/ifip-conference': typeof IfipConferenceRoute
   '/membership': typeof MembershipRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/committee' | '/membership'
+  fullPaths: '/' | '/committee' | '/ifip-conference' | '/membership'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/committee' | '/membership'
-  id: '__root__' | '/' | '/committee' | '/membership'
+  to: '/' | '/committee' | '/ifip-conference' | '/membership'
+  id: '__root__' | '/' | '/committee' | '/ifip-conference' | '/membership'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommitteeRoute: typeof CommitteeRoute
+  IfipConferenceRoute: typeof IfipConferenceRoute
   MembershipRoute: typeof MembershipRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CommitteeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ifip-conference': {
+      id: '/ifip-conference'
+      path: '/ifip-conference'
+      fullPath: '/ifip-conference'
+      preLoaderRoute: typeof IfipConferenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/membership': {
       id: '/membership'
       path: '/membership'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommitteeRoute: CommitteeRoute,
+  IfipConferenceRoute: IfipConferenceRoute,
   MembershipRoute: MembershipRoute,
 }
 export const routeTree = rootRouteImport

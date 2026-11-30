@@ -7,36 +7,49 @@ import { DeferredImage } from "./primitives";
 
 const cinematicGallery = gallery.slice(0, 6);
 
-export function CinematicGallery() {
+type CinematicGalleryProps = {
+  showHeading?: boolean;
+  singleSlide?: boolean;
+};
+
+export function CinematicGallery({
+  showHeading = true,
+  singleSlide = false,
+}: CinematicGalleryProps) {
   return (
     <section
       id="past-conferences"
-      aria-label="Last year's conference"
+      aria-label={showHeading ? "Last year's conference" : "Conference photos"}
       className="relative py-20 md:py-28"
     >
-      <div className="mx-auto mb-10 flex w-[min(94vw,80rem)] items-end justify-between gap-6 px-1">
-        <div>
-          <p className="eyebrow">ICDF International Conference on Digital Forensic</p>
-          <h2 className="mt-3 font-display text-[clamp(1.5rem,3vw,2.4rem)] leading-tight font-medium">
-            Last year, in frames.
-          </h2>
+      {showHeading ? (
+        <div className="mx-auto mb-10 flex w-[min(94vw,80rem)] items-end justify-between gap-6 px-1">
+          <div>
+            <p className="eyebrow">ICDF International Conference on Digital Forensic</p>
+            <h2 className="mt-3 font-display text-[clamp(1.5rem,3vw,2.4rem)] leading-tight font-medium">
+              Last year, in frames.
+            </h2>
+          </div>
+          <p className="hidden max-w-xs text-sm leading-relaxed text-muted-foreground md:block">
+            Two days. 500 attendees. Drag to explore the archive.
+          </p>
         </div>
-        <p className="hidden max-w-xs text-sm leading-relaxed text-muted-foreground md:block">
-          Two days. 500 attendees. Drag to explore the archive.
-        </p>
-      </div>
+      ) : null}
 
       <Swiper
         modules={[FreeMode]}
-        slidesPerView="auto"
+        slidesPerView={singleSlide ? 1 : "auto"}
         spaceBetween={20}
         grabCursor
-        freeMode={{ enabled: true, momentum: true, momentumRatio: 0.35 }}
+        freeMode={singleSlide ? false : { enabled: true, momentum: true, momentumRatio: 0.35 }}
         allowTouchMove
-        className="!px-[3vw]"
+        className={singleSlide ? "!px-0" : "!px-[3vw]"}
       >
         {cinematicGallery.map((item, i) => (
-          <SwiperSlide key={`${item.title}-${i}`} className="!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]">
+          <SwiperSlide
+            key={`${item.title}-${i}`}
+            className={singleSlide ? "!w-full" : "!w-[78vw] sm:!w-[46vw] lg:!w-[32vw]"}
+          >
             <figure className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-border bg-background shadow-none">
               <DeferredImage
                 src={item.src}
