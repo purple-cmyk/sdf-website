@@ -203,16 +203,18 @@ export const agenda = [
 ];
 
 export const sponsors = [
-  "CDAC",
+  "LAB SYSTEMS",
   "3RD EYE",
   "MH SERVICES",
   "SKILLSDA",
   "CYETHACK SOLUTIONS",
-  "PELORUS TECH SOLUTIONS",
+  "FORENSIC CYBERTECH",
+  "KWICK FORENSIC",
+  "GGSQR SOLUTIONS"
 ];
 
 export const partners = [
-  "GGSQR",
+  "GGSQR SOLUTIONS",
   "iDefence",
 ];
 
