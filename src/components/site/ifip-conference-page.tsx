@@ -1,6 +1,6 @@
 import { ArrowUpRight, CalendarDays, FileText, MapPin } from "lucide-react";
 import { CinematicGallery } from "./gallery";
-import { sponsors } from "./data";
+import { partners, sponsors } from "./data";
 
 const REGISTRATION_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSfA45dn9tMS1wuuB5uPdUz4sximoKE14CH5SmbZU8k7PCRxeQ/viewform";
@@ -121,6 +121,29 @@ export function IfipConferencePage() {
       <main>
         <CinematicGallery showHeading={false} singleSlide />
       </main>
+
+      <section
+        id="partners"
+        aria-labelledby="conference-partners"
+        className="mx-auto max-w-6xl border-t border-border/60 px-6 py-16 md:py-20"
+      >
+        <h2
+          id="conference-partners"
+          className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+        >
+          Conference Partners
+        </h2>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {partners.map((partner) => (
+            <div
+              key={partner}
+              className="flex min-h-20 items-center justify-center rounded-2xl border border-border/70 bg-card/60 px-4 py-5 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
+            >
+              {partner}
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section
         id="sponsors"

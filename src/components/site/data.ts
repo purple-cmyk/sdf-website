@@ -205,12 +205,15 @@ export const agenda = [
 export const sponsors = [
   "CDAC",
   "3RD EYE",
-  "GGSQR",
   "MH SERVICES",
   "SKILLSDA",
   "CYETHACK SOLUTIONS",
-  "IDEFENCE",
   "PELORUS TECH SOLUTIONS",
+];
+
+export const partners = [
+  "GGSQR",
+  "iDefence",
 ];
 
 // export const testimonials = [
