@@ -1,4 +1,5 @@
-import { ArrowUpRight, CalendarDays, FileText, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, MapPin } from "lucide-react";
 import { CinematicGallery } from "./gallery";
 import { partners, sponsors } from "./data";
 
@@ -48,7 +49,15 @@ export function IfipConferencePage() {
       {/* Hero Section */}
       <header className="border-b border-border/60">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground transition-colors hover:border-primary/60 hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back home
+          </Link>
+
+          <p className="mt-8 font-mono text-xs tracking-widest text-muted-foreground uppercase">
             Conference Registration &amp; Delegate Information
           </p>
 
