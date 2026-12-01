@@ -152,6 +152,19 @@ export function IfipConferencePage() {
             </div>
           ))}
         </div>
+        <h3 className="mt-10 text-lg font-semibold tracking-tight text-foreground">
+          Media Partners
+        </h3>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {["4N6 Magazine", "4N6 News"].map((mediaPartner) => (
+            <div
+              key={mediaPartner}
+              className="inline-flex w-fit items-center justify-center whitespace-nowrap rounded-2xl border border-border/70 bg-card/60 px-4 py-3 text-center text-sm font-medium tracking-wide text-foreground shadow-sm transition-colors hover:border-border hover:bg-muted/30 sm:text-base"
+            >
+              {mediaPartner}
+            </div>
+          ))}
+        </div>
       </section>
 
       <section
