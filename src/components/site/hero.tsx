@@ -424,7 +424,7 @@ export function Hero() {
           </MagneticLink>
 
           <MagneticLink
-            href="https://docs.google.com/forms/d/e/1FAIpQLSfA45dn9tMS1wuuB5uPdUz4sximoKE14CH5SmbZU8k7PCRxeQ/viewform"
+            href="https://www.ifip119.org/Conferences/2027conferenceinformation.php"
             target="_blank"
             rel="noopener noreferrer"
             variant="ghost"

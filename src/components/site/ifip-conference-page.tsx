@@ -2,9 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, MapPin } from "lucide-react";
 import { CinematicGallery } from "./gallery";
 import { partners, sponsors } from "./data";
-
-const REGISTRATION_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfA45dn9tMS1wuuB5uPdUz4sximoKE14CH5SmbZU8k7PCRxeQ/viewform";
+import { REGISTRATION_URL } from "./registration";
 
 export function IfipConferencePage() {
   return (
