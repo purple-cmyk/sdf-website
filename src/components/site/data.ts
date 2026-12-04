@@ -1,6 +1,6 @@
 import sakshiSharmaImage from "@/assets/more/_DSC0528.webp";
 import pankajSharmaImage from "@/assets/more/pankaj-sir.webp";
-import santoshKhadsareImage from "@/assets/more/Santosh-Khadsare (1).webp";
+import santoshKhadsareImage from "@/assets/more/Santosh-Khadsare.png";
 import sdfLogo from "@/assets/sdf-logo.png";
 
 const imageSizes: Record<string, { width: number; height: number }> = {
@@ -11,7 +11,6 @@ const imageSizes: Record<string, { width: number; height: number }> = {
   "_DSC0792.webp": { width: 2135, height: 3200 },
   "_DSC0843.webp": { width: 2200, height: 1468 },
   "_DSC0982.webp": { width: 2200, height: 1468 },
-  "Santosh-Khadsare (1).webp": { width: 303, height: 386 },
   "pankaj-sir.webp": { width: 596, height: 814 },
   "SAH00050.webp": { width: 2200, height: 1467 },
   "SAH00062.webp": { width: 2200, height: 1467 },
@@ -46,18 +45,18 @@ const moreImages = Object.entries(
   .sort((a, b) => (a.src > b.src ? 1 : a.src < b.src ? -1 : 0));
 
 const galleryMeta = [
-  { title: "Opening Keynote", location: "Grand Hall" },
-  { title: "Research Exchange", location: "Forum Hall" },
-  { title: "Leadership Dialogue", location: "Studio B" },
-  { title: "Evidence and Trust", location: "Main Stage" },
-  { title: "Networking Roundtable", location: "Atrium" },
-  { title: "Public Interest Session", location: "Ops Center" },
-  { title: "Workshop Floor", location: "Innovation Lab" },
-  { title: "Community Spotlight", location: "Gallery Hall" },
-  { title: "Field Research", location: "Ops Center" },
-  { title: "Leadership Briefing", location: "Forum Hall" },
-  { title: "Member Showcase", location: "Main Stage" },
-  { title: "Closing Session", location: "Grand Hall" },
+  { title: "", location: "Grand Hall" },
+  { title: "", location: "Forum Hall" },
+  { title: "", location: "Studio B" },
+  { title: "", location: "Main Stage" },
+  { title: "", location: "Atrium" },
+  { title: "", location: "Ops Center" },
+  { title: "", location: "Innovation Lab" },
+  { title: "", location: "Gallery Hall" },
+  { title: "", location: "Ops Center" },
+  { title: "", location: "Forum Hall" },
+  { title: "", location: "Main Stage" },
+  { title: "", location: "Grand Hall" },
 ];
 
 export const images = {
