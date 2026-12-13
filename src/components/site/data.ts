@@ -1,6 +1,5 @@
 import sakshiSharmaImage from "@/assets/more/_DSC0528.webp";
 import pankajSharmaImage from "@/assets/more/pankaj-sir.webp";
-import santoshKhadsareImage from "@/assets/more/Santosh-Khadsare.png";
 import sdfLogo from "@/assets/sdf-logo.png";
 
 const imageSizes: Record<string, { width: number; height: number }> = {
@@ -12,18 +11,14 @@ const imageSizes: Record<string, { width: number; height: number }> = {
   "_DSC0843.webp": { width: 2200, height: 1468 },
   "_DSC0982.webp": { width: 2200, height: 1468 },
   "pankaj-sir.webp": { width: 596, height: 814 },
+  "santosh-sir-image.webp": { width: 1280, height: 854 },
+  "santosh-sir-speaker.webp": { width: 853, height: 1280 },
   "SAH00050.webp": { width: 2200, height: 1467 },
   "SAH00062.webp": { width: 2200, height: 1467 },
   "SAH00066.webp": { width: 2200, height: 1467 },
   "SAH00091.webp": { width: 2200, height: 1467 },
   "SAH00094.webp": { width: 2200, height: 1467 },
   "SAH00116.webp": { width: 2200, height: 1467 },
-  "SAH00212.webp": { width: 2200, height: 1467 },
-  "SAH09737.webp": { width: 2200, height: 1467 },
-  "SAH09856.webp": { width: 2200, height: 1467 },
-  "SAH09931.webp": { width: 2200, height: 1467 },
-  "SAH09979.webp": { width: 2200, height: 1467 },
-  "SAH09995.webp": { width: 2200, height: 1467 },
 };
 
 const moreImages = Object.entries(
@@ -40,9 +35,22 @@ const moreImages = Object.entries(
       throw new Error(`Missing intrinsic dimensions for ${fileName}`);
     }
 
-    return { src, ...size };
+    return { src, ...size, fileName };
   })
-  .sort((a, b) => (a.src > b.src ? 1 : a.src < b.src ? -1 : 0));
+  .sort((a, b) => {
+    const priority = (fileName: string) =>
+      fileName === "_DSC0982.webp"
+        ? 0
+        : fileName === "santosh-sir-image.webp"
+          ? 1
+          : fileName === "santosh-sir-speaker.webp"
+            ? 2
+            : 3;
+    const priorityDifference = priority(a.fileName) - priority(b.fileName);
+    if (priorityDifference !== 0) return priorityDifference;
+    return a.src > b.src ? 1 : a.src < b.src ? -1 : 0;
+  })
+  .map(({ fileName, ...image }) => image);
 
 const galleryMeta = [
   { title: "", location: "Grand Hall" },
@@ -145,7 +153,7 @@ export const committeeMembers = [
   {
     name: "Sample name 2",
     appointment: "Vice Chairperson",
-    image: santoshKhadsareImage,
+    image: "/santosh-sir.webp",
   },
   {
     name: "Sample name 3",

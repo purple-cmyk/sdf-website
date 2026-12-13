@@ -136,10 +136,10 @@ export function Speakers() {
                     fetchPriority="low"
                     width={900}
                     height={1200}
-                    className={`h-full w-full object-cover brightness-95 transition-[transform,filter] duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-105 ${s.name === "Dr. Sakshi Sharma" ? "scale-[1.3] group-hover:scale-[1.35]" : s.name === "Lt. Col Santosh Khadsare" ? "object-[center_100%] scale-[1.56] group-hover:scale-[1.56]" : ""}`}
+                    className={`h-full w-full object-cover brightness-95 transition-[transform,filter] duration-[1400ms] ease-[var(--ease-luxe)] group-hover:scale-105 ${s.name === "Dr. Sakshi Sharma" ? "scale-[1.3] group-hover:scale-[1.35]" : s.name === "Lt. Col Santosh Khadsare" ? "object-top" : ""}`}
                   />
 
-                  <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--background),transparent_55%)]" />
+                  <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--background),transparent_55%)] opacity-50" />
 
                   <div className="absolute inset-0 flex items-end bg-black/65 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
                     <div className="flex flex-wrap gap-2">
