@@ -1,6 +1,6 @@
 import sakshiSharmaImage from "@/assets/more/_DSC0528.webp";
 import pankajSharmaImage from "@/assets/more/pankaj-sir.webp";
-import sdfLogo from "@/assets/sdf-logo.png";
+import sdfLogo from "@/logo/SDF-mark-light.svg";
 
 const imageSizes: Record<string, { width: number; height: number }> = {
   "_DSC0525.webp": { width: 2200, height: 1468 },

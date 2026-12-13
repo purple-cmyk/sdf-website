@@ -10,7 +10,7 @@ import {
   Plus,
   Twitter,
 } from "lucide-react";
-import sdfLogo from "@/assets/sdf-logo.webp";
+import sdfLockupLight from "@/logo/SDF-lockup-light.svg";
 import { MagneticLink, Reveal, Section, SectionHeading } from "./primitives";
 import { sponsors } from "./data";
 
@@ -156,17 +156,14 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-5 px-6 py-8 xl:flex-row xl:gap-4 xl:px-10">
         <div className="flex items-center gap-2.5">
           <img
-            src={sdfLogo}
-            alt="SDF logo"
-            width={110}
-            height={110}
+            src={sdfLockupLight}
+            alt="Society of Digital Forensic"
+            width={1900}
+            height={620}
             loading="lazy"
             decoding="async"
-            className="h-9 w-9 rounded-full object-cover ring-1 ring-border/70"
+            className="h-10 w-auto brightness-125"
           />
-          <span className="font-display text-base font-medium tracking-tight">
-            Society of Digital Forensic
-          </span>
         </div>
 
 

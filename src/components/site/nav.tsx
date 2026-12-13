@@ -3,7 +3,6 @@
 // // import { Menu, X } from "lucide-react";
 // // import { MagneticLink } from "./primitives";
 // // import { cn } from "@/lib/utils";
-import sdfLogo from "@/assets/sdf-logo.webp";
 
 // // const links = [
 // //   { href: "#about", label: "Society" },
@@ -253,6 +252,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { MagneticLink } from "./primitives";
 import { cn } from "@/lib/utils";
+import sdfLockupLight from "@/logo/SDF-lockup-light.svg";
 
 const links = [
   { href: "/#about", label: "About Society" },
@@ -298,19 +298,13 @@ export function Nav() {
           aria-label="Home"
         >
           <img
-            src={sdfLogo}
-            alt="SDF logo"
-            width={110}
-            height={110}
+            src={sdfLockupLight}
+            alt="Society of Digital Forensic"
+            width={1900}
+            height={620}
             decoding="async"
-            className="h-[2.875rem] w-[2.875rem] rounded-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[3.45rem] sm:w-[3.45rem]"
+            className="h-14 w-auto transition-transform duration-500 group-hover:scale-[1.02] sm:h-16"
           />
-
-          <span className="font-display text-[11px] font-medium tracking-[-0.02em] sm:text-sm md:text-base">
-            <span className="hidden sm:inline">
-              Society of Digital Forensic
-            </span>
-          </span>
         </a>
 
         {/* Desktop Navigation */}
